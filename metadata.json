@@ -1,0 +1,8 @@
+{
+  "name": "wkMate - Lecture to Worksheet AI",
+  "description": "Transform any lecture URL into professional LaTeX-formatted worksheets and synopses by organic visual analysis.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
