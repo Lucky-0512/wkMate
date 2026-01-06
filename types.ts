@@ -13,6 +13,14 @@ export interface WorksheetConfig {
   criteria: string;
 }
 
+export interface Answer {
+  id: number;
+  finalAnswer: string;
+  steps: string[];
+  diagramPrompt?: string;
+  imageUrl?: string;
+}
+
 export interface Question {
   id: number;
   content: string;
@@ -28,7 +36,7 @@ export interface GroundingSource {
 export interface GeneratedOutput {
   synopsis: string;
   questions: Question[];
-  answerKey: string;
+  answers: Answer[];
   markingScheme: string;
   latexCode: string;
   groundingSources?: GroundingSource[];
@@ -36,6 +44,7 @@ export interface GeneratedOutput {
 
 export enum AppStatus {
   IDLE = 'IDLE',
+  VALIDATING = 'VALIDATING',
   ANALYZING = 'ANALYZING',
   DRAWING = 'DRAWING',
   SUCCESS = 'SUCCESS',

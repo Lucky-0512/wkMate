@@ -85,7 +85,8 @@ export class GoogleDriveService {
       if (response.error !== undefined) {
         const msg = response.error_description || response.error;
         console.error("Token Request Error:", response);
-        return reject(new Error(`Authorization Failed: ${msg}. Check if your Origin is whitelisted in Google Cloud Console.`));
+        const originMsg = window.location.origin;
+        return reject(new Error(`Authorization Failed: ${msg}.\n\nREQUIRED FIX: In Google Cloud Console, add "${originMsg}" to "Authorized JavaScript origins" for Client ID ${DEVELOPER_CLIENT_ID}.`));
       }
       this.accessToken = response.access_token;
       resolve(this.accessToken);
@@ -116,6 +117,19 @@ export class GoogleDriveService {
       </div>
     `).join('');
 
+    // Fix: Map answers to HTML instead of using non-existent answerKey property
+    let answersHtml = result.answers.map(a => `
+      <div style="margin-bottom:40px; page-break-inside: avoid;">
+        <p style="font-size: 14pt; font-weight: bold; color: #2563eb;">Answer ${a.id}:</p>
+        <div style="font-size: 12pt; margin-bottom: 10px; color: #1e293b;">${processLatex(a.finalAnswer)}</div>
+        <div style="margin-left: 20px;">
+          <p style="font-size: 10pt; font-weight: bold; color: #64748b; text-transform: uppercase;">Step-by-Step Derivation:</p>
+          ${a.steps.map((step, idx) => `<div style="margin-bottom:8px;"><strong>${idx + 1}.</strong> ${processLatex(step)}</div>`).join('')}
+        </div>
+        ${a.imageUrl ? `<div style="text-align:center;margin:20px;"><img src="${a.imageUrl}" width="450" style="border: 1px solid #e2e8f0; border-radius: 8px;" /></div>` : ''}
+      </div>
+    `).join('');
+
     return `
       <html>
         <head>
@@ -137,7 +151,7 @@ export class GoogleDriveService {
           ${questionsHtml}
           <br clear="all" style="page-break-before:always" />
           <h1>Answer Key & Explanations</h1>
-          <div style="font-size: 11pt;">${processLatex(result.answerKey).replace(/\n/g, '<br/>')}</div>
+          <div style="font-size: 11pt;">${answersHtml}</div>
           <br/>
           <h1>Marking Scheme</h1>
           <div style="background:#f1f5f9; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: monospace;">${result.markingScheme.replace(/\n/g, '<br/>')}</div>
