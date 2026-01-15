@@ -17,7 +17,7 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
         // 1. Process Block LaTeX ($$ ... $$)
         processedHtml = processedHtml.replace(/\$\$([\s\S]+?)\$\$/g, (match, tex) => {
           try {
-            return `<div class="latex-block my-8 flex justify-center bg-indigo-50/40 p-6 rounded-2xl border border-indigo-100/50 shadow-sm">${katex.renderToString(tex, { 
+            return `<div class="latex-block my-10 flex justify-center bg-indigo-50/40 p-8 rounded-3xl border border-indigo-100 shadow-sm animate-in zoom-in duration-500">${katex.renderToString(tex, { 
               displayMode: true, 
               throwOnError: false
             })}</div>`;
@@ -29,7 +29,7 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
         // 2. Process Inline LaTeX ($ ... $)
         processedHtml = processedHtml.replace(/\$([\s\S]+?)\$/g, (match, tex) => {
           try {
-            return `<span class="inline-latex px-1 font-semibold text-indigo-900 whitespace-nowrap">${katex.renderToString(tex, { 
+            return `<span class="inline-latex px-1.5 py-0.5 font-semibold text-indigo-700 bg-indigo-50/50 rounded-md whitespace-nowrap">${katex.renderToString(tex, { 
               displayMode: false, 
               throwOnError: false
             })}</span>`;
@@ -39,7 +39,7 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
         });
 
         // 3. Handle Headers (### Part X)
-        processedHtml = processedHtml.replace(/^### (.*$)/gim, '<h3 class="text-2xl font-black text-slate-900 mt-12 mb-6 border-b-2 border-slate-100 pb-2 uppercase tracking-tight">$1</h3>');
+        processedHtml = processedHtml.replace(/^### (.*$)/gim, '<h3 class="text-xl font-black text-indigo-600 mt-14 mb-6 pb-3 border-b-2 border-slate-100 uppercase tracking-[0.1em] flex items-center gap-3"><span class="w-2 h-6 bg-indigo-600 rounded-full"></span>$1</h3>');
 
         // 4. Handle Bold Text
         processedHtml = processedHtml.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
@@ -76,8 +76,8 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
             const isBullet = trimmed.startsWith('* ') || trimmed.startsWith('- ');
             if (isBullet) {
               return `
-                <div class="pl-8 relative mb-4 text-slate-700 leading-relaxed text-lg flex items-start gap-3">
-                  <span class="text-indigo-500 font-black text-xl leading-none mt-1">•</span>
+                <div class="pl-6 relative mb-4 text-slate-700 leading-relaxed text-lg flex items-start gap-3 group/bullet">
+                  <span class="text-indigo-500 font-black text-xl leading-none mt-1 group-hover/bullet:scale-125 transition-transform">•</span>
                   <div class="flex-1">${trimmed.replace(/^[*-\d.]+\s*/, '').replace(/\n/g, '<br />')}</div>
                 </div>
               `;
@@ -85,7 +85,7 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
 
             // Standard Paragraph
             return `
-              <p class="mb-6 leading-relaxed text-slate-700 text-lg last:mb-0">
+              <p class="mb-8 leading-relaxed text-slate-700 text-lg last:mb-0 font-medium tracking-tight">
                 ${trimmed.replace(/\n/g, '<br />')}
               </p>
             `;
@@ -102,7 +102,7 @@ const LatexRenderer: React.FC<LatexRendererProps> = ({ content }) => {
   return (
     <div 
       ref={containerRef} 
-      className="prose prose-slate max-w-none font-normal selection:bg-indigo-100" 
+      className="prose prose-slate max-w-none selection:bg-indigo-100 font-inter" 
     />
   );
 };

@@ -44,6 +44,7 @@ export interface GeneratedOutput {
 
 export enum AppStatus {
   IDLE = 'IDLE',
+  FLUSHING = 'FLUSHING',
   VALIDATING = 'VALIDATING',
   ANALYZING = 'ANALYZING',
   DRAWING = 'DRAWING',
