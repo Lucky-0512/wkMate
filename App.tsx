@@ -185,7 +185,7 @@ const App: React.FC = () => {
           <div className="flex items-center gap-4">
              <div className="hidden sm:flex items-center gap-2 bg-indigo-50 border border-indigo-100 px-4 py-1.5 rounded-full">
                <Cpu size={14} className="text-indigo-600 animate-pulse" />
-               <span className="text-[10px] font-black text-indigo-700 uppercase tracking-widest">Strict Instruction Mode</span>
+               <span className="text-[10px] font-black text-indigo-700 uppercase tracking-widest">made With 💌 by Lucky.</span>
              </div>
              <div className="flex items-center gap-2 text-indigo-600 font-bold text-xs bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100 shadow-sm">
                <Zap size={14} fill="currentColor" />
@@ -211,7 +211,7 @@ const App: React.FC = () => {
 
               <div className="space-y-6">
                 <div>
-                  <label className="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Target Vector</label>
+                  <label className="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Input Source</label>
                   <div className="flex items-center gap-3">
                     <input 
                       type="url" 
